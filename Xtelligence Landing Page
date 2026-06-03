@@ -1,0 +1,1296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xtelligence — Agentic Vendor Evaluation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #07080A;
+  --bg-2: #0F172A;
+  --widget: #FFFFFF;
+  --accent: #1D9E75;
+  --accent-dim: rgba(29,158,117,0.15);
+  --accent-border: rgba(29,158,117,0.25);
+  --text-primary: #E8E4DC;
+  --text-secondary: #8A8F9A;
+  --text-muted: #4A4F5A;
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --border-dark: rgba(255,255,255,0.06);
+  --border-light: #E2E8F0;
+  --shadow: 0 20px 40px rgba(0,0,0,0.4);
+  --shadow-hover: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+  --radius: 14px;
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'DM Serif Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 64px;
+  background: rgba(7,8,10,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.nav-inner {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.nav-wordmark {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.engine-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 2px 7px;
+  letter-spacing: 0.05em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-dark);
+  border-radius: 24px;
+  padding: 4px 6px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 18px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-cta {
+  background: #FFFFFF;
+  color: var(--ink-primary) !important;
+  font-weight: 500;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.2s !important;
+}
+
+.nav-cta:hover {
+  background: #F1F5F9 !important;
+  transform: translateY(-1px);
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  padding: 120px 2rem 100px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(29,158,117,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.hero-left { position: relative; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.pulse {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-bottom: 24px;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 400;
+  border-radius: 100px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+  cursor: pointer;
+}
+
+.btn-ghost:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+
+/* PIPELINE WIDGET */
+.pipeline-widget {
+  background: #FFFFFF;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.widget-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.stage-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.stage-row.active {
+  background: rgba(29,158,117,0.07);
+  border-color: rgba(29,158,117,0.2);
+}
+
+.progress-bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: var(--accent);
+  width: 0%;
+}
+
+.stage-row.active .progress-bar { animation: fillBar 1.4s linear forwards; }
+@keyframes fillBar { from{width:0%} to{width:100%} }
+
+.stage-badge {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.stage-row.active .stage-badge { background: var(--accent); color: #fff; }
+.stage-row:not(.active) .stage-badge { background: #F1F5F9; color: #94A3B8; }
+
+.stage-name {
+  font-size: 13px;
+  font-weight: 500;
+  flex: 1;
+  transition: color 0.3s;
+}
+
+.stage-row.active .stage-name { color: var(--ink-primary); }
+.stage-row:not(.active) .stage-name { color: #CBD5E1; }
+
+.stage-trace {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 0;
+  transition: max-width 0.4s ease;
+}
+
+.stage-row.active .stage-trace { max-width: 160px; }
+
+/* SECTION COMMON */
+section { padding: 96px 2rem; }
+
+.section-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-inner-wide {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-inner-narrow {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.section-heading-dark {
+  color: var(--ink-primary);
+}
+
+/* PROBLEM SECTION */
+.problem-section { background: var(--bg); }
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.problem-card {
+  background: var(--widget);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem;
+  transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+}
+
+.problem-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.problem-card p {
+  color: var(--ink-secondary);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.problem-card p + p { margin-top: 14px; }
+
+/* STATS STRIP */
+.stats-strip {
+  padding: 48px 2rem;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.stats-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-number span { color: var(--accent); }
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* PRINCIPLES */
+.principles-section { background: var(--bg); }
+
+.principles-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.principle-card {
+  background: var(--widget);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+  border: 1px solid transparent;
+}
+
+.principle-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(29,158,117,0.15);
+}
+
+.principle-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  flex-shrink: 0;
+  margin-top: 6px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.principle-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 2px;
+}
+
+.principle-desc {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+/* INDUSTRIES */
+.industries-strip {
+  padding: 48px 2rem;
+}
+
+.industries-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.industries-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.industries-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.industry-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 100px;
+  padding: 7px 16px;
+  transition: all 0.2s;
+}
+
+.industry-tag:hover {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.industries-caveat {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* PRICING */
+.pricing-section { background: var(--bg); }
+
+.pricing-heading { text-align: center; margin-bottom: 16px; }
+.pricing-sub { text-align: center; color: var(--text-secondary); font-size: 16px; max-width: 560px; margin: 0 auto 48px; font-weight: 300; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.pricing-card {
+  background: var(--widget);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+  border: 1px solid transparent;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.pricing-card.featured {
+  background: var(--bg-2);
+  border-color: rgba(29,158,117,0.3);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+}
+
+.pricing-card.featured:hover { transform: translateY(-9px) scale(1.02); }
+
+.pricing-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.most-popular {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  border-radius: 100px;
+  padding: 2px 10px;
+  font-size: 9px;
+  color: var(--accent);
+}
+
+.pricing-headline {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.pricing-card.featured .pricing-headline { color: var(--text-primary); }
+
+.pricing-subline {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.pricing-card.featured .pricing-subline { color: var(--text-secondary); }
+
+.pricing-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.pricing-card.featured .pricing-features li { color: var(--text-secondary); }
+
+.feature-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.pricing-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.pricing-btn-light {
+  background: var(--ink-primary);
+  color: #FFFFFF;
+}
+
+.pricing-btn-light:hover { background: #1e293b; }
+
+.pricing-btn-dark {
+  background: #FFFFFF;
+  color: var(--ink-primary);
+}
+
+.pricing-btn-dark:hover { background: #F1F5F9; }
+
+.pricing-guarantee {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 32px;
+  font-weight: 300;
+}
+
+/* CLOSING CTA */
+.closing-section {
+  padding: 96px 2rem;
+}
+
+.closing-card {
+  max-width: 1060px;
+  margin: 0 auto;
+  background: var(--widget);
+  border-radius: 28px;
+  padding: 80px 60px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 60%;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(29,158,117,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.closing-label { margin-bottom: 16px; }
+.closing-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 400;
+  color: var(--ink-primary);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.closing-headline em { font-style: italic; color: var(--accent); }
+
+.closing-body {
+  font-size: 17px;
+  color: var(--ink-secondary);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.closing-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
+}
+
+.btn-primary-dark:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+
+.btn-ghost-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 15px;
+  font-weight: 400;
+  border-radius: 100px;
+  text-decoration: none;
+  border: 1px solid rgba(15,23,42,0.2);
+  transition: all 0.22s;
+}
+
+.btn-ghost-dark:hover { border-color: rgba(15,23,42,0.4); transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  background: #040507;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 48px 2rem 32px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 40px;
+}
+
+.footer-brand {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.footer-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+}
+
+.footer-col a {
+  display: block;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--text-primary); }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-social a {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-social a:hover { color: var(--accent); }
+
+/* STICKY CTA */
+.sticky-cta {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99;
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 22px;
+  border-radius: 100px;
+  text-decoration: none;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.5s cubic-bezier(0.2,0,0,1);
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+.sticky-cta.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sticky-cta:hover { transform: translateY(-2px) scale(1.02); }
+
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <span class="nav-wordmark">Xtelligence</span>
+      <span class="engine-chip">Engine 2.8</span>
+    </a>
+    <div class="nav-links">
+      <a href="#engine-room">The Engine Room</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#sample">Sample report</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#" class="nav-cta">Run evaluation</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left fade-up visible">
+      <div class="eyebrow">
+        <div class="pulse"></div>
+        Agentic vendor evaluation engine
+      </div>
+      <h1 class="hero-headline">
+        They all claim they're the best fit.<br>
+        <em>Only one of them can prove it.</em>
+      </h1>
+      <p class="hero-sub">Upload your RFP and vendor proposals. Our agents parse, cross-examine, score, and risk-assess every submission — returning a board-ready evaluation in two minutes.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary">Run an evaluation →</a>
+        <a href="#sample" class="btn-ghost">See sample report</a>
+      </div>
+    </div>
+    <div class="hero-right fade-up visible" style="animation-delay:0.2s">
+      <div class="pipeline-widget">
+        <div class="widget-header">
+          <span class="widget-title">Codex 2.8 · Live Trace</span>
+          <div class="status-chip">
+            <div class="pulse"></div>
+            Engine active
+          </div>
+        </div>
+        <div id="pipeline-stages"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="fade-up">
+      <div class="stat-number">2<span>min</span></div>
+      <div class="stat-label">from upload to board-ready report</div>
+    </div>
+    <div class="fade-up">
+      <div class="stat-number">42<span>slides</span></div>
+      <div class="stat-label">fully formatted output, no editing needed</div>
+    </div>
+    <div class="fade-up">
+      <div class="stat-number">100<span>%</span></div>
+      <div class="stat-label">every finding cited to its source passage</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="section-inner-wide">
+    <div class="problem-grid">
+      <div class="problem-card fade-up">
+        <span class="section-label">Why it matters</span>
+        <h2 class="section-heading section-heading-dark">The evaluation is the bottleneck.</h2>
+        <p>Vendor selection consumes weeks of analyst time. Heterogeneous proposals must be read, extracted, normalised, weighted, and scored — and the cycle compounds with every additional supplier.</p>
+        <p>Rigour erodes under deadline pressure. Conclusions become difficult to defend when the source material is uneven and the reasoning is held in someone's head.</p>
+        <p>The Codex Comparison Engine collapses the analytical cycle from weeks to minutes — without trading away the audit trail. Every score, every flag, every line of the report is cited to the verbatim passage that produced it.</p>
+      </div>
+      <div class="fade-up" style="transition-delay:0.15s">
+        <div class="pipeline-widget" id="problem-widget">
+          <div class="widget-header">
+            <span class="widget-title">Codex 2.8 · Live Trace</span>
+            <div class="status-chip">
+              <div class="pulse"></div>
+              Engine active
+            </div>
+          </div>
+          <div id="problem-stages"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="principles-section">
+  <div class="section-inner">
+    <span class="section-label fade-up">How the engine reasons</span>
+    <h2 class="section-heading fade-up">Architecture, not abstraction.</h2>
+    <div class="principles-grid">
+      <div class="principle-card fade-up">
+        <div class="principle-dot"></div>
+        <div>
+          <div class="principle-title">Neutral by architecture</div>
+          <div class="principle-desc">The engine advances no preferred vendor — it surfaces what the evidence substantiates and lets the conclusion follow from the record.</div>
+        </div>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="principle-dot"></div>
+        <div>
+          <div class="principle-title">Orchestrated as a pipeline of specialised agents</div>
+          <div class="principle-desc">Each agent is trained for a single function — parsing, extraction, scoring, risk — passing structured output forward so analysis compounds.</div>
+        </div>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="principle-dot"></div>
+        <div>
+          <div class="principle-title">Every document normalised before judgment</div>
+          <div class="principle-desc">Heterogeneous PDFs, prose, and tables are reduced to a single common schema, so substance is compared against substance.</div>
+        </div>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="principle-dot"></div>
+        <div>
+          <div class="principle-title">Each response cross-examined against requirements</div>
+          <div class="principle-desc">Mandatory criteria are gated upfront, and a hard failure is flagged on its own terms — never absorbed into an averaged score.</div>
+        </div>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="principle-dot"></div>
+        <div>
+          <div class="principle-title">Reasoning constrained to the source material</div>
+          <div class="principle-desc">Every extracted claim carries its originating page and verbatim passage. Unsupported statements are marked, never manufactured.</div>
+        </div>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="principle-dot"></div>
+        <div>
+          <div class="principle-title">Weighted, criteria-based scoring — fully traceable</div>
+          <div class="principle-desc">Each figure resolves back to the evidence beneath it, so every result withstands scrutiny in the room where it is questioned.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<div class="industries-strip">
+  <div class="industries-inner fade-up">
+    <span class="industries-label">Trained for</span>
+    <div class="industries-tags">
+      <span class="industry-tag">Financial services</span>
+      <span class="industry-tag">Healthcare</span>
+      <span class="industry-tag">Insurance</span>
+      <span class="industry-tag">Telecommunications</span>
+      <span class="industry-tag">IT services</span>
+      <span class="industry-tag">Manufacturing capex</span>
+      <span class="industry-tag">Energy & utilities</span>
+      <span class="industry-tag">Logistics & supply chain</span>
+    </div>
+    <p class="industries-caveat">Additional verticals supported on the Custom tier.</p>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-inner">
+    <span class="section-label" style="text-align:center;display:block">Pricing</span>
+    <h2 class="section-heading pricing-heading">Per evaluation. Or for the pipeline.</h2>
+    <p class="pricing-sub">Pay only when you run a job — or move to subscription when the cadence becomes regular.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-up">
+        <div class="pricing-tag">Standard</div>
+        <div class="pricing-headline">Single job</div>
+        <div class="pricing-subline">Up to 5 vendors</div>
+        <ul class="pricing-features">
+          <li><div class="feature-dot"></div>Full scoring + risk report</li>
+          <li><div class="feature-dot"></div>PDF + PPTX + HTML</li>
+          <li><div class="feature-dot"></div>Email delivery</li>
+          <li><div class="feature-dot"></div>TCO projection</li>
+        </ul>
+        <a href="#contact" class="pricing-btn pricing-btn-light">Get pricing</a>
+      </div>
+      <div class="pricing-card fade-up" style="transition-delay:0.1s">
+        <div class="pricing-tag">Extended</div>
+        <div class="pricing-headline">Single job</div>
+        <div class="pricing-subline">Up to 10 vendors</div>
+        <ul class="pricing-features">
+          <li><div class="feature-dot"></div>Head-to-head analysis</li>
+          <li><div class="feature-dot"></div>Sensitivity scenarios</li>
+          <li><div class="feature-dot"></div>Priority delivery</li>
+          <li><div class="feature-dot"></div>All Standard features</li>
+        </ul>
+        <a href="#contact" class="pricing-btn pricing-btn-light">Get pricing</a>
+      </div>
+      <div class="pricing-card featured fade-up" style="transition-delay:0.2s">
+        <div class="pricing-tag">
+          <div class="pulse"></div>
+          Pipeline
+          <span class="most-popular">Most popular</span>
+        </div>
+        <div class="pricing-headline">Monthly subscription</div>
+        <div class="pricing-subline">Recurring evaluations</div>
+        <ul class="pricing-features">
+          <li><div class="feature-dot"></div>Unlimited evaluations</li>
+          <li><div class="feature-dot"></div>All Extended features</li>
+          <li><div class="feature-dot"></div>Dedicated support</li>
+          <li><div class="feature-dot"></div>Custom rubric library</li>
+        </ul>
+        <a href="#contact" class="pricing-btn pricing-btn-dark">Get pricing</a>
+      </div>
+      <div class="pricing-card fade-up" style="transition-delay:0.3s">
+        <div class="pricing-tag">Custom</div>
+        <div class="pricing-headline">Engine via API</div>
+        <div class="pricing-subline">Enterprise deployment</div>
+        <ul class="pricing-features">
+          <li><div class="feature-dot"></div>Direct API access</li>
+          <li><div class="feature-dot"></div>SLA & deployment tailoring</li>
+          <li><div class="feature-dot"></div>Cloud or on-prem</li>
+          <li><div class="feature-dot"></div>Custom calibration</li>
+        </ul>
+        <a href="#contact" class="pricing-btn pricing-btn-light">Contact sales</a>
+      </div>
+    </div>
+    <p class="pricing-guarantee fade-up">Money-back guarantee if you find substantial errors or if the report is not board-presentable.</p>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="closing-section">
+  <div class="closing-card fade-up">
+    <span class="section-label closing-label">Run your first evaluation</span>
+    <h2 class="closing-headline">The next vendor decision<br>starts <em>in two minutes.</em></h2>
+    <p class="closing-body">No setup. No subscription. Upload your RFP and vendor proposals — receive a board-ready evaluation in three formats.</p>
+    <div class="closing-buttons">
+      <a href="#" class="btn-primary-dark">Run an evaluation →</a>
+      <a href="#sample" class="btn-ghost-dark">See sample report</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Xtelligence</div>
+      <div class="footer-caption">
+        Codex Comparison Engine 2.8<br>
+        Built under Codex 28 Protocol · 2026<br>
+        System Build v2.8
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#engine-room">The Engine Room</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#sample">Sample report</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Privacy Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 XTELLIGENCE · ALL RIGHTS RESERVED</span>
+    <div class="footer-social">
+      <a href="#">LinkedIn</a>
+      <a href="#">X</a>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<a href="#" class="sticky-cta" id="sticky-cta">
+  <div class="pulse"></div>
+  Run evaluation →
+</a>
+
+<script>
+const stages = [
+  { num: "01", name: "Ingestion & parsing", trace: "184 pages · ok" },
+  { num: "02", name: "Ontology resolution", trace: "312 entities" },
+  { num: "03", name: "Dense-vector extraction", trace: "41 evidence-bound" },
+  { num: "04", name: "Compliance adjudication", trace: "9 met · 2 unmet" },
+  { num: "05", name: "Evidence-bound scoring", trace: "84.2 / 100" },
+  { num: "06", name: "TCO decomposition", trace: "23 cost fields" },
+  { num: "07", name: "Risk inference", trace: "4 critical · 8 material" },
+  { num: "08", name: "Orchestration", trace: "124 calls · done" }
+];
+
+function buildWidget(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  stages.forEach((s, i) => {
+    if (i > 0) {
+      const sep = document.createElement('div');
+      sep.style.cssText = 'height:3px;margin-left:23px;display:flex;align-items:center;';
+      sep.innerHTML = '<div style="width:1px;height:100%;background:rgba(29,158,117,0.2);margin:0 auto 0 0;margin-left:0"></div>';
+      container.appendChild(sep);
+    }
+    const row = document.createElement('div');
+    row.className = 'stage-row';
+    row.id = containerId + '-stage-' + i;
+    row.innerHTML = `<div class="stage-badge">${s.num}</div><div class="stage-name">${s.name}</div><div class="stage-trace">${s.trace}</div><div class="progress-bar"></div>`;
+    container.appendChild(row);
+  });
+}
+
+buildWidget('pipeline-stages');
+buildWidget('problem-stages');
+
+function activateStage(containerId, index) {
+  for (let i = 0; i < 8; i++) {
+    const r = document.getElementById(containerId + '-stage-' + i);
+    if (r) r.classList.remove('active');
+  }
+  const row = document.getElementById(containerId + '-stage-' + index);
+  if (row) {
+    row.classList.add('active');
+    const bar = row.querySelector('.progress-bar');
+    if (bar) { bar.style.animation = 'none'; bar.offsetHeight; bar.style.animation = ''; }
+  }
+}
+
+let cur1 = 0, cur2 = 3;
+activateStage('pipeline-stages', cur1);
+activateStage('problem-stages', cur2);
+
+setInterval(() => {
+  cur1 = (cur1 + 1) % 8;
+  activateStage('pipeline-stages', cur1);
+}, 1400);
+
+setInterval(() => {
+  cur2 = (cur2 + 1) % 8;
+  activateStage('problem-stages', cur2);
+}, 1800);
+
+// Sticky CTA
+window.addEventListener('scroll', () => {
+  const cta = document.getElementById('sticky-cta');
+  if (window.scrollY > 600) cta.classList.add('visible');
+  else cta.classList.remove('visible');
+});
+
+// Fade up on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
